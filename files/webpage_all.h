@@ -6,4 +6,4 @@
 #include "indexhtml.h"
 #include "powerjs.h"
 
-#endif // __GAVEL_POWER_WEBPAGE_ALL_H 
+#endif // __GAVEL_POWER_WEBPAGE_ALL_H

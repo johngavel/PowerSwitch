@@ -131,7 +131,7 @@ void setup() {
   loadServerStandard(&programMem, &hardwareList, &license, ethernetModule.getMemory(), &server, &fileSystem,
                      &taskManager, &memory, &pico);
   ArrayDirectory* dir = static_cast<ArrayDirectory*>(fileSystem.open("/www"));
-  dir->addFile(new StaticFile("favicon.ico", faviconblueico, faviconblueico_len));
+  dir->addFile(new StaticFile("favicon.ico", favicon_blueico, favicon_blueico_len));
   dir->addFile(new StaticFile(indexhtml_string, indexhtml, indexhtml_len));
   dir = static_cast<ArrayDirectory*>(fileSystem.open("/www/js"));
   dir->addFile(new StaticFile(powerjs_string, powerjs, powerjs_len));
