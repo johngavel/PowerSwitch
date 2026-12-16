@@ -56,13 +56,16 @@ bool PowerSwitch::executeTask() {
 static bool firstPass = true;
 void PowerSwitch::monitorSwitch() {
   for (int i = 0; i < NUM_DEVICES; i++) {
-    bool currentStatus = gpioManager.find(GpioType::Input, i)->get();
+    auto* inputPin = gpioManager.find(GpioType::Input, i);
+    if (!inputPin) continue;
+    bool currentStatus = inputPin->get();
     if (currentStatus != powerStatus.getStatus(i)) {
       if (firstPass == false)
         screen.setScreen(LIGHT, String(String(powerConfig.getName(i)) + String((currentStatus) ? " ON" : " OFF")));
 
       powerStatus.setStatus(i, currentStatus);
-      gpioManager.find(GpioType::Led, i + 1)->set(currentStatus);
+      auto* statusLed = gpioManager.find(GpioType::Led, i + 1);
+      if (statusLed) statusLed->set(currentStatus);
     }
   }
   firstPass = false;
@@ -83,7 +86,8 @@ void PowerSwitch::monitorDevice() {
 void PowerSwitch::commandSwitch() {
   for (int i = 0; i < NUM_DEVICES; i++) {
     if (powerStatus.getCommand(i)) {
-      gpioManager.find(GpioType::Pulse, i)->set(true);
+      auto* pulsePin = gpioManager.find(GpioType::Pulse, i);
+      if (pulsePin) pulsePin->set(true);
       powerStatus.setCommand(i, false);
     }
   }
@@ -97,7 +101,7 @@ static int validateParameter(OutputInterface* terminal) {
     return -1;
   }
   int index = atoi(value) - 1;
-  if (index > NUM_DEVICES) {
+  if (index < 0 || index >= NUM_DEVICES) {
     terminal->invalidParameter();
     terminal->println();
     return -1;

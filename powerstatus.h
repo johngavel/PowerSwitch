@@ -27,7 +27,10 @@ public:
   virtual unsigned char& operator[](std::size_t index) override { return memory.buffer[index]; };
   virtual std::size_t size() const noexcept override { return sizeof(PowerSwitchUnion); };
   virtual void initMemory() override {
-    for (int i = 0; i < NUM_DEVICES; i++) memory.data.status[i] = false;
+    for (int i = 0; i < NUM_DEVICES; i++) {
+      memory.data.status[i] = false;
+      command[i] = false;
+    }
   };
   virtual void printData(OutputInterface* terminal) override {
     StringBuilder sb;
@@ -78,7 +81,7 @@ public:
   }
 
 private:
-  bool command[NUM_DEVICES];
+  bool command[NUM_DEVICES] = {false};
 };
 
 #endif // __GAVEL_POWERCONFIG_H
